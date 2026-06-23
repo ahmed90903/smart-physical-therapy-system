@@ -1,0 +1,86 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Secrets and credentials
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials/
+service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Python virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node dependencies and logs
+node_modules/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Frontend build outputs
+dist/
+dist-ssr/
+build/
+.output/
+.vinxi/
+.nitro/
+.cache/
+
+# TanStack / generated runtime output
+.tanstack/**
+!.tanstack/config.json
+
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp

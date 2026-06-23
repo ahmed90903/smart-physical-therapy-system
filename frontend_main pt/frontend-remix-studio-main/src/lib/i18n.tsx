@@ -1,0 +1,491 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Lang = "en" | "ar";
+
+// استخدام Record<string, string> مباشرةً
+const en: Record<string, string> = {
+  // nav
+  "nav.home": "Home",
+  "back.home": "Back to Home",
+  "nav.about": "About Us",
+  "nav.register": "Register With Us",
+  "nav.history": "History",
+  "nav.login": "Login",
+  "nav.session": "Session",
+  "nav.logout": "Logout",
+  // common
+  "cta.start": "Start your recovery",
+  "lang.toggle": "العربية",
+  // index
+  "index.tag": "The Best Counseling Clinic",
+  "index.title.a": "Start your recovery",
+  "index.title.b": "journey with",
+  "index.ai": "AI",
+  "index.why": "Why remote physical therapy?",
+  "index.f1.t": "Comfortable and flexible treatment",
+  "index.f1.b": "No more long commutes and waiting rooms. With Shifa platform, you can get high-quality physical therapy services anytime and anywhere. Our remote consultations seamlessly fit into your busy schedule.",
+  "index.f2.t": "Designing a Customized Treatment Plan to Meet Your Unique Needs",
+  "index.f2.b": "Specialists conduct a comprehensive assessment to fully understand your condition, and based on this assessment, a customized treatment plan is developed to meet your unique needs.",
+  "index.f3.t": "Expert care, anywhere",
+  "index.f3.b": "Whether you are suffering from chronic pain, recovering from an injury, or seeking rehabilitation after surgery, our specialists will provide you with individualized treatment plans specifically designed to meet your unique needs.",
+  "index.cases": "Some of the cases that can be treated with remote physical therapy",
+  "index.case.elbow": "The treatment involves proper orthopedic care and physical therapy sessions. This helps with movement and reduces your recovery time. AI-based physical therapy is important in treating a broken elbow. Exercise therapy is very beneficial. It aims to increase muscle flexibility.",
+  "index.case.knee": "Physical therapy for the knee is a non-surgical treatment method that relies on exercises, manual therapies, and medical devices to improve knee joint movement, strengthen the surrounding muscles, and relieve pain and inflammation.",
+  "index.case.cta": "Going to practice",
+  "footer": "© {year} Shifa AI — Empowering recovery through intelligent care.",
+  // about
+  "about.lead.a": "is a modern physiotherapy platform powered by artificial intelligence, designed to help people recover faster and easier without the need for traditional clinic visits.",
+  "about.mission": "Mission :",
+  "about.mission.b": "Our mission is to make physiotherapy accessible, smart, and personalized for everyone through advanced AI technology.",
+  "about.apart": "What sets us apart :",
+  "about.apart.1": "AI-powered therapy plans",
+  "about.apart.2": "Easy and fast booking system",
+  "about.apart.3": "Personalized exercises",
+  "about.apart.4": "User-friendly experience",
+  // conditions
+  "cond.title.a": "Conditions",
+  "cond.title.b": "that can be treated with remote",
+  "cond.title.c": "physical therapy",
+  "cond.sub.a": "Cases that can be treated with remote physical therapy with",
+  "cond.sub.b": "scientific evidence of its effectiveness",
+  "cond.1": "Lower back and disc pain.",
+  "cond.2": "Neck and thoracic spine disc pain.",
+  "cond.3": "Carpal tunnel syndrome.",
+  "cond.4": "Knee joint osteoarthritis.",
+  "cond.5": "Before and after knee replacement surgeries.",
+  "cond.6": "Before and after hip replacement surgeries.",
+  "cond.7": "Hip and pelvic joint osteoarthritis.",
+  "cond.8": "Chronic shoulder pain. Discover more.",
+  "cond.9": "Muscle atrophy.",
+  // dashboard
+  "dash.title": "Dashboard",
+  "dash.welcome": "Welcome back",
+  "dash.sessions": "Sessions",
+  "dash.total": "total session",
+  "dash.recovery": "Recovery Score",
+  "dash.accuracy": "Average accuracy",
+  "dash.streak": "Active Streak",
+  "dash.streak.hint": "Consecutive days active",
+  "dash.appts": "Appointments",
+  "dash.upcoming": "upcoming",
+  "dash.upcoming.h": "upcoming appointments",
+  "dash.none": "No appointments yet",
+  "dash.none.b": "It looks like there are no upcoming appointments. Start by booking a new session.",
+  "dash.recent": "Recent Sessions",
+  "dash.s1": "Elbow session",
+  "dash.s1.d": "Jan 18 at 8:00 pm",
+  "dash.s2": "Kneeling position",
+  "dash.s2.d": "Jan 18 at 5:00 pm",
+  // sessions
+  "ses.title": "Exercise Sessions",
+  "ses.sub": "Choose the exercises you want to start",
+  "ses.elbow": "Elbow Exercise",
+  "ses.elbow.d": "improve elbow movement and flexibility",
+  "ses.elbow.desc": "Sit on a chair. Slowly lift your lower leg until it is straight, hold 2 seconds, then lower slowly.",
+  "ses.knee": "Knee Exercise",
+  "ses.knee.d": "strengthen the knee and reduce pain",
+  "ses.knee.desc": "Sit on a chair. Slowly lift your lower leg until it is straight, hold 2 seconds, then lower slowly.",
+  "ses.generic.desc": "Stand upright. Curl your forearm toward your shoulder, keeping the upper arm still.",
+  "ses.generic.title": "Bicep Curl",
+  "ses.reps": "Reps",
+  "ses.sets": "Sets",
+  "ses.level": "Level",
+  "ses.easy": "Easy",
+  "ses.start": "Start Exercise",
+  // exercise
+  "ex.title": "Start Exercise",
+  "ex.sub": "Perform your exercise while AI analyzes your movement in real-time",
+  "ex.live": "Live",
+  "ex.reps": "Reps",
+  "ex.acc": "Accuracy",
+  "ex.acc.h": "Excellent",
+  "ex.time": "Time",
+  "ex.time.h": "Duration",
+  "ex.cal": "Calories",
+  "ex.cal.h": "Kcal",
+  "ex.ai": "AI Feedback",
+  "ex.ai.1": "Sit in a well-lit area before starting the exercise.",
+  "ex.ai.2": "Follow the repetition count shown on the screen.",
+  "ex.ai.3": "Keep a safe distance from the camera for accurate tracking.",
+  "ex.start.title": "Ready to Start?",
+  "ex.start.desc": "Allow browser camera access and position yourself so your joint connections are visible in the frame.",
+  // auth
+  "auth.login.title": "Welcome Back",
+  "auth.email": "Enter your E-mail",
+  "auth.password": "Enter your Password",
+  "auth.forgot": "Forgot password?",
+  "auth.login.user": "Login",
+  "auth.login.admin": "Login as Admin",
+  "auth.no.account": "Don't have an account?", 
+  "auth.signup": "Sign up",
+  "auth.signup.title": "Get Start",
+  "auth.fullname": "Enter Full Name",
+  "auth.agree": "I agree to the processing of",
+  "auth.personal": "personal data",
+  "auth.have.account": "Already have an account?",
+  "auth.login": "Login",
+  "auth.verify.back": "E-mail verification",
+  "auth.verify.title": "Get your code",
+  "auth.verify.sub": "please enter the 4 digit code that send to your e-mail address",
+  "auth.verify.resend.q": "if you dont receive code!",
+  "auth.verify.resend": "Resend",
+  "auth.verify.cta": "Verify and proceed",
+  "auth.reset.back": "Reset Password",
+  "auth.reset.title": "Enter New Password",
+  "auth.reset.sub": "your new password must be different from previously used password.",
+  "auth.reset.pw": "Password",
+  "auth.reset.confirm": "Confirm Password",
+  "auth.continue": "Continue",
+  "auth.forgot.back": "Forgot Password",
+  "auth.forgot.title": "Mail Address Here",
+  "auth.forgot.sub": "enter the email address associated with your account.",
+  "auth.forgot.placeholder": "Enter your Email",
+  
+  // tutorial
+  "tut.loading": "Loading tutorial...",
+  "tut.error": "Could not load exercise tutorial.",
+  "tut.skip.cont": "Skip & Continue",
+  "tut.subtitle": "Please watch the tutorial video carefully before starting the session to ensure correct form and prevent injuries.",
+  "tut.no.video": "No tutorial video available",
+  "tut.skip": "Skip Tutorial",
+  "tut.target": "Target Angle",
+  "tut.instructions": "Instructions",
+  "tut.safety": "Safety Notes",
+  "tut.title": "{name} - Tutorial",
+  
+  // tutorial steps (نصوص مفاتيح موحدة)
+  "Stand or sit in the correct position.": "Stand or sit in the correct position.",
+  "Keep your back straight.": "Keep your back straight.",
+  "Slowly extend or bend your knee.": "Slowly extend or bend your knee.",
+  "Return to the starting position.": "Return to the starting position.",
+  "Do not exceed the recommended knee angle. Stop if you feel sharp pain.": "Do not exceed the recommended knee angle. Stop if you feel sharp pain.",
+  "Keep shoulder stable.": "Keep shoulder stable.",
+  "Slowly bend the elbow.": "Slowly bend the elbow.",
+  "Move until target angle is reached.": "Move until target angle is reached.",
+  "Slowly return.": "Slowly return.",
+  "Avoid swinging your back. Keep movements controlled.": "Avoid swinging your back. Keep movements controlled.",
+  
+  "160 degrees": "160 degrees",
+  "40 degrees": "40 degrees",
+  
+  // ai feedback (نصوص مفاتيح موحدة)
+  "Keep your shoulder stable": "Keep your shoulder stable",
+  "Keep your arm straight vertically": "Keep your arm straight vertically",
+  "Keep your elbow tucked to your side": "Keep your elbow tucked to your side",
+  "Move your arm slowly and controlled": "Move your arm slowly and controlled",
+  "Good form": "Good form",
+  "Curl your arm further up": "Curl your arm further up",
+  "Extend your arm fully downwards": "Extend your arm fully downwards",
+  "Keep your hips stable": "Keep your hips stable",
+  "Extend your leg slower": "Extend your leg slower",
+  "Keep your knee aligned with your toes": "Keep your knee aligned with your toes",
+  "Good movement": "Good movement",
+  "Extend your knee fully": "Extend your knee fully",
+  "Return to starting position": "Return to starting position",
+  "Position yourself so your full body is visible": "Position yourself so your full body is visible",
+  "Calibrating camera...": "Calibrating camera...",
+  "AI is waiting for camera stream. Make sure you are in view of the camera.": "AI is waiting for camera stream. Make sure you are in view of the camera.",
+  "Face the camera and hold arm straight": "Face the camera and hold arm straight",
+  "Start curling your arm": "Start curling your arm",
+  "Curl your arm upward": "Curl your arm upward",
+  "Bend your elbow more": "Bend your elbow more",
+  "Now lower your arm fully": "Now lower your arm fully",
+  "? UNSAFE MOVEMENT - STOP": "? UNSAFE MOVEMENT - STOP",
+  "Stand sideways to the camera": "Stand sideways to the camera",
+  "Start bending your knee": "Start bending your knee",
+  "Bend your knee slowly": "Bend your knee slowly",
+  "Bend your knee more": "Bend your knee more",
+  "Now extend your leg": "Now extend your leg",
+  
+  // VoiceMessages (النصوص المتطابقة مع الخلفية)
+  "Exercise started. Begin your movement.": "Exercise started. Begin your movement.",
+  "Great session! Exercise complete.": "Great session! Exercise complete.",
+  "Session complete. Well done!": "Session complete. Well done!",
+  "Please step in front of the camera.": "Please step in front of the camera.",
+  "Stop. Unsafe movement detected.": "Stop. Unsafe movement detected.",
+  "Slow down. Control your movement.": "Slow down. Control your movement.",
+  "You are moving too fast. Please slow down.": "You are moving too fast. Please slow down.",
+  "Please bend your knee more.": "Please bend your knee more.",
+  "Extend your leg fully.": "Extend your leg fully.",
+  "Keep your hip stable. Do not sway.": "Keep your hip stable. Do not sway.",
+  // تم إزالة المفتاح المكرر "Keep your back straight." من هنا، لأنه موجود مسبقاً أعلاه
+  "Good movement. Keep it up.": "Good movement. Keep it up.",
+  "Repetition complete. Good job.": "Repetition complete. Good job.",
+  "Stop. Your knee angle is unsafe.": "Stop. Your knee angle is unsafe.",
+  "Bend your elbow fully.": "Bend your elbow fully.",
+  "Extend your arm fully.": "Extend your arm fully.",
+  "Keep your elbow fixed.": "Keep your elbow fixed.",
+  "Do not raise your shoulder.": "Do not raise your shoulder.",
+  "Perform the movement correctly.": "Perform the movement correctly.",
+  "Good form. Keep going.": "Good form. Keep going.",
+  "Repetition complete. Well done.": "Repetition complete. Well done.",
+  "Stop. Your elbow angle is unsafe.": "Stop. Your elbow angle is unsafe.",
+};
+
+const ar: Record<string, string> = {
+  "nav.home": "الرئيسية",
+  "back.home": "العودة للرئيسية",
+  "nav.about": "من نحن",
+  "nav.register": "سجّل معنا",
+  "nav.history": "السجل",
+  "nav.login": "تسجيل الدخول",
+  "nav.session": "الجلسات",
+  "nav.logout": "تسجيل الخروج",
+  "cta.start": "ابدأ رحلة التعافي",
+  "lang.toggle": "English",
+  "index.tag": "أفضل عيادة استشارية",
+  "index.title.a": "ابدأ رحلة",
+  "index.title.b": "تعافيك مع",
+  "index.ai": "الذكاء الاصطناعي",
+  "index.why": "لماذا العلاج الطبيعي عن بُعد؟",
+  "index.f1.t": "علاج مريح ومرن",
+  "index.f1.b": "لا مزيد من التنقّل الطويل وقاعات الانتظار. مع منصة شِفاء يمكنك الحصول على خدمات علاج طبيعي عالية الجودة في أي وقت ومن أي مكان. استشاراتنا عن بُعد تتناسب بسلاسة مع جدولك المزدحم.",
+  "index.f2.t": "خطة علاج مخصّصة تناسب احتياجاتك الفريدة",
+  "index.f2.b": "يجري المختصون تقييماً شاملاً لفهم حالتك بدقة، وبناءً على هذا التقييم تُصمَّم خطة علاج مخصّصة لتلبية احتياجاتك الفريدة.",
+  "index.f3.t": "رعاية متخصصة في أي مكان",
+  "index.f3.b": "سواء كنت تعاني من ألم مزمن أو تتعافى من إصابة أو تحتاج إلى إعادة تأهيل بعد عملية، يقدّم لك المختصون خطط علاج فردية مصمّمة خصيصاً لك.",
+  "index.cases": "بعض الحالات التي يمكن علاجها بالعلاج الطبيعي عن بُعد",
+  "index.case.elbow": "يشمل العلاج رعاية عظمية مناسبة وجلسات علاج طبيعي تساعد على تحسين الحركة وتقليل وقت التعافي. العلاج الطبيعي المعتمد على الذكاء الاصطناعي مهم في علاج كسر الكوع، وتمارين العلاج مفيدة جداً وتهدف إلى زيادة مرونة العضلات.",
+  "index.case.knee": "العلاج الطبيعي للركبة طريقة علاج غير جراحية تعتمد على التمارين والعلاج اليدوي والأجهزة الطبية لتحسين حركة مفصل الركبة وتقوية العضلات المحيطة وتخفيف الألم والالتهاب.",
+  "index.case.cta": "ابدأ التمرين",
+  "footer": "© {year} شِفاء AI — نُمكّن التعافي من خلال رعاية ذكية.",
+  "about.lead.a": "هي منصة علاج طبيعي حديثة مدعومة بالذكاء الاصطناعي، مصمّمة لمساعدة الناس على التعافي بشكل أسرع وأسهل دون الحاجة لزيارة العيادات التقليدية.",
+  "about.mission": "مهمتنا :",
+  "about.mission.b": "مهمتنا هي جعل العلاج الطبيعي متاحاً وذكياً وشخصياً للجميع من خلال تقنيات الذكاء الاصطناعي المتقدّمة.",
+  "about.apart": "ما يميّزنا :",
+  "about.apart.1": "خطط علاج مدعومة بالذكاء الاصطناعي",
+  "about.apart.2": "نظام حجز سهل وسريع",
+  "about.apart.3": "تمارين مخصّصة",
+  "about.apart.4": "تجربة استخدام بسيطة",
+  "cond.title.a": "الحالات",
+  "cond.title.b": "التي يمكن علاجها بالعلاج",
+  "cond.title.c": "الطبيعي عن بُعد",
+  "cond.sub.a": "حالات يمكن علاجها بالعلاج الطبيعي عن بُعد مع",
+  "cond.sub.b": "أدلة علمية على فعاليته",
+  "cond.1": "آلام أسفل الظهر والديسك.",
+  "cond.2": "آلام ديسك الرقبة والفقرات الصدرية.",
+  "cond.3": "متلازمة النفق الرسغي.",
+  "cond.4": "خشونة مفصل الركبة.",
+  "cond.5": "قبل وبعد عمليات استبدال الركبة.",
+  "cond.6": "قبل وبعد عمليات استبدال الورك.",
+  "cond.7": "خشونة مفصل الورك والحوض.",
+  "cond.8": "آلام الكتف المزمنة. اكتشف المزيد.",
+  "cond.9": "ضمور العضلات.",
+  "dash.title": "لوحة التحكم",
+  "dash.welcome": "مرحباً بعودتك",
+  "dash.sessions": "الجلسات",
+  "dash.total": "إجمالي الجلسات",
+  "dash.recovery": "نسبة التعافي",
+  "dash.accuracy": "متوسط الدقة",
+  "dash.streak": "السلسلة النشطة",
+  "dash.streak.hint": "أيام متتالية نشطة",
+  "dash.appts": "المواعيد",
+  "dash.upcoming": "قادمة",
+  "dash.upcoming.h": "المواعيد القادمة",
+  "dash.none": "لا توجد مواعيد بعد",
+  "dash.none.b": "يبدو أنه لا توجد مواعيد قادمة. ابدأ بحجز جلسة جديدة.",
+  "dash.recent": "الجلسات الأخيرة",
+  "dash.s1": "جلسة الكوع",
+  "dash.s1.d": "١٨ يناير الساعة ٨:٠٠ م",
+  "dash.s2": "وضعية الركوع",
+  "dash.s2.d": "١٨ يناير الساعة ٥:٠٠ م",
+  "ses.title": "جلسات التمارين",
+  "ses.sub": "اختر التمارين التي تريد البدء بها",
+  "ses.elbow": "تمرين الكوع",
+  "ses.elbow.d": "تحسين حركة الكوع ومرونته",
+  "ses.elbow.desc": "اجلس على كرسي. ارفع ساقك السفلية ببطء حتى تصبح مستقيمة، ثم امسكها لمدة ثانيتين ثم أخفضها ببطء.",
+  "ses.knee": "تمرين الركبة",
+  "ses.knee.d": "تقوية الركبة وتقليل الألم",
+  "ses.knee.desc": "اجلس على كرسي. ارفع ساقك السفلية ببطء حتى تصبح مستقيمة، ثم امسكها لمدة ثانيتين ثم أخفضها ببطء.",
+  "ses.generic.desc": "قف منتصبًا. ثني ساعدك باتجاه كتفك مع إبقاء الذراع العلوية ثابتة.",
+  "ses.generic.title": "تمرين الذراع",
+  "ses.reps": "التكرارات",
+  "ses.sets": "المجموعات",
+  "ses.level": "المستوى",
+  "ses.easy": "سهل",
+  "ses.start": "ابدأ التمرين",
+  "ex.title": "ابدأ التمرين",
+  "ex.sub": "نفّذ التمرين بينما يحلّل الذكاء الاصطناعي حركتك لحظياً",
+  "ex.live": "مباشر",
+  "ex.reps": "التكرارات",
+  "ex.acc": "الدقة",
+  "ex.acc.h": "ممتاز",
+  "ex.time": "الوقت",
+  "ex.time.h": "المدة",
+  "ex.cal": "السعرات",
+  "ex.cal.h": "سعرة",
+  "ex.ai": "ملاحظات الذكاء الاصطناعي",
+  "ex.ai.1": "اجلس في مكان جيد الإضاءة قبل البدء بالتمرين.",
+  "ex.ai.2": "اتبع عدد التكرارات الظاهر على الشاشة.",
+  "ex.ai.3": "حافظ على مسافة آمنة من الكاميرا لتتبّع دقيق.",
+  "ex.start.title": "هل أنت مستعد للبدء؟",
+  "ex.start.desc": "اسمح بالوصول إلى كاميرا المتصفح واصنع وضعية تظهر فيها نقاط المفصل بوضوح داخل الإطار.",
+  "auth.login.title": "أهلاً بعودتك",
+  "auth.email": "أدخل بريدك الإلكتروني",
+  "auth.password": "أدخل كلمة المرور",
+  "auth.forgot": "هل نسيت كلمة المرور؟",
+  "auth.login.user": "دخول",
+  "auth.login.admin": "دخول كمسؤول",
+  "auth.no.account": "ليس لديك حساب؟",
+  "auth.signup": "إنشاء حساب",
+  "auth.signup.title": "ابدأ الآن",
+  "auth.fullname": "أدخل الاسم الكامل",
+  "auth.agree": "أوافق على معالجة",
+  "auth.personal": "البيانات الشخصية",
+  "auth.have.account": "لديك حساب بالفعل؟",
+  "auth.login": "تسجيل الدخول",
+  "auth.verify.back": "تحقق من البريد الإلكتروني",
+  "auth.verify.title": "احصل على الرمز",
+  "auth.verify.sub": "من فضلك أدخل الرمز المكوّن من 4 أرقام المُرسَل إلى بريدك الإلكتروني",
+  "auth.verify.resend.q": "لم يصلك الرمز!",
+  "auth.verify.resend": "إعادة الإرسال",
+  "auth.verify.cta": "تحقّق وتابع",
+  "auth.reset.back": "إعادة تعيين كلمة المرور",
+  "auth.reset.title": "أدخل كلمة مرور جديدة",
+  "auth.reset.sub": "يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمات المرور السابقة.",
+  "auth.reset.pw": "كلمة المرور",
+  "auth.reset.confirm": "تأكيد كلمة المرور",
+  "auth.continue": "متابعة",
+  "auth.forgot.back": "نسيت كلمة المرور",
+  "auth.forgot.title": "أدخل بريدك الإلكتروني",
+  "auth.forgot.sub": "أدخل البريد الإلكتروني المرتبط بحسابك.",
+  "auth.forgot.placeholder": "أدخل بريدك الإلكتروني",
+
+  // tutorial
+  "tut.loading": "جاري تحميل التعليمات...",
+  "tut.error": "تعذر تحميل الفيديو التعليمي للتمرين.",
+  "tut.skip.cont": "تخطي ومتابعة",
+  "tut.subtitle": "يرجى مشاهدة الفيديو التعليمي بعناية قبل بدء الجلسة لضمان الأداء الصحيح وتجنب الإصابات.",
+  "tut.no.video": "لا يوجد فيديو تعليمي متاح",
+  "tut.skip": "تخطي الفيديو التعليمي",
+  "tut.target": "الزاوية المستهدفة",
+  "tut.instructions": "التعليمات",
+  "tut.safety": "ملاحظات السلامة",
+  "tut.title": "فيديو تعليمي - {name}",
+  
+  // tutorial steps
+  "Stand or sit in the correct position.": "قف أو اجلس في الوضعية الصحيحة.",
+  "Keep your back straight.": "حافظ على استقامة ظهرك.",
+  "Slowly extend or bend your knee.": "افرد أو اثنِ ركبتك ببطء.",
+  "Return to the starting position.": "ارجع إلى نقطة البداية.",
+  "Do not exceed the recommended knee angle. Stop if you feel sharp pain.": "لا تتجاوز زاوية الركبة الموصى بها. توقف إذا شعرت بألم حاد.",
+  "Keep shoulder stable.": "حافظ على ثبات الكتف.",
+  "Slowly bend the elbow.": "اثنِ الكوع ببطء.",
+  "Move until target angle is reached.": "تحرك حتى تصل للزاوية المستهدفة.",
+  "Slowly return.": "ارجع ببطء.",
+  "Avoid swinging your back. Keep movements controlled.": "تجنب أرجحة ظهرك. حافظ على تحكمك بالحركات.",
+  
+  "160 degrees": "160 درجة",
+  "40 degrees": "40 درجة",
+  
+  // ai feedback
+  "Keep your shoulder stable": "حافظ على ثبات كتفك",
+  "Keep your arm straight vertically": "اجعل ذراعك مستقيماً بشكل عمودي",
+  "Keep your elbow tucked to your side": "حافظ على كوعك ملتصقاً بجانبك",
+  "Move your arm slowly and controlled": "حرك ذراعك ببطء وبتحكم",
+  "Good form": "أداء ممتاز",
+  "Curl your arm further up": "اثنِ ذراعك لأعلى أكثر",
+  "Extend your arm fully downwards": "افرد ذراعك للأسفل بالكامل",
+  "Keep your hips stable": "حافظ على ثبات حوضك",
+  "Extend your leg slower": "افرد رجلك ببطء أكثر",
+  "Keep your knee aligned with your toes": "اجعل ركبتك في نفس مستوى أصابع قدمك",
+  "Good movement": "حركة ممتازة",
+  "Extend your knee fully": "افرد ركبتك بالكامل",
+  "Return to starting position": "ارجع إلى نقطة البداية",
+  "Position yourself so your full body is visible": "تمركز في مكان بحيث يظهر جسمك بالكامل للكاميرا",
+  "Calibrating camera...": "جاري ضبط الكاميرا...",
+  "AI is waiting for camera stream. Make sure you are in view of the camera.": "الذكاء الاصطناعي في انتظار إشارة الكاميرا. تأكد من أنك ظاهر في الشاشة بوضوح.",
+  "Face the camera and hold arm straight": "قف أمام الكاميرا واجعل ذراعك مستقيماً",
+  "Start curling your arm": "ابدأ بثني ذراعك",
+  "Curl your arm upward": "اثنِ ذراعك للأعلى",
+  "Bend your elbow more": "اثنِ كوعك أكثر",
+  "Now lower your arm fully": "الآن أنزل ذراعك بالكامل",
+  "UNSAFE MOVEMENT - STOP": "⚠️ حركة غير آمنة - توقف فوراً",
+  "Stand sideways to the camera": "قف بجانبك مواجهاً للكاميرا",
+  "Start bending your knee": "ابدأ بثني ركبتك",
+  "Bend your knee slowly": "اثنِ ركبتك ببطء",
+  "Bend your knee more": "اثنِ ركبتك أكثر",
+  "Now extend your leg": "الآن افرد رجلك بالكامل",
+  
+  // VoiceMessages (العربية)
+  "Exercise started. Begin your movement.": "بدأ التمرين. ابدأ حركتك.",
+  "Great session! Exercise complete.": "جلسة رائعة! اكتمل التمرين.",
+  "Session complete. Well done!": "اكتملت الجلسة. أداء جيد!",
+  "Please step in front of the camera.": "يرجى الوقوف أمام الكاميرا.",
+  "Stop. Unsafe movement detected.": "توقف. تم اكتشاف حركة غير آمنة.",
+  "Slow down. Control your movement.": "أبطئ. تحكم في حركتك.",
+  "You are moving too fast. Please slow down.": "أنت تتحرك بسرعة كبيرة. يرجى الإبطاء.",
+  "Please bend your knee more.": "يرجى ثني ركبتك أكثر.",
+  "Extend your leg fully.": "افرد رجلك بالكامل.",
+  "Keep your hip stable. Do not sway.": "حافظ على ثبات حوضك. لا تتمايل.",
+  // تم حذف المفتاح المكرر "Keep your back straight." هنا
+  "Good movement. Keep it up.": "حركة جيدة. استمر.",
+  "Repetition complete. Good job.": "اكتمل التكرار. عمل جيد.",
+  "Stop. Your knee angle is unsafe.": "توقف. زاوية ركبتك غير آمنة.",
+  "Bend your elbow fully.": "اثنِ كوعك بالكامل.",
+  "Extend your arm fully.": "افرد ذراعك بالكامل.",
+  "Keep your elbow fixed.": "حافظ على ثبات كوعك.",
+  "Do not raise your shoulder.": "لا ترفع كتفك.",
+  "Perform the movement correctly.": "نفذ الحركة بشكل صحيح.",
+  "Good form. Keep going.": "وضعيتك جيدة. استمر.",
+  "Repetition complete. Well done.": "اكتمل التكرار. أحسنت.",
+  "Stop. Your elbow angle is unsafe.": "توقف. زاوية كوعك غير آمنة.",
+};
+
+const dicts: Record<Lang, Record<string, string>> = { en, ar };
+
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: string, vars?: Record<string, string | number>) => string; dir: "ltr" | "rtl" };
+const I18nContext = createContext<Ctx | null>(null);
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>("en");
+
+  useEffect(() => {
+    const saved = (typeof localStorage !== "undefined" && (localStorage.getItem("lang") as Lang)) || "en";
+    setLangState(saved === "ar" ? "ar" : "en");
+  }, []);
+
+  useEffect(() => {
+    const dir = lang === "ar" ? "rtl" : "ltr";
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dir;
+    }
+  }, [lang]);
+
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    try { localStorage.setItem("lang", l); } catch {}
+  };
+
+  const t = (k: string, vars?: Record<string, string | number>) => {
+    let v = dicts[lang][k] ?? dicts.en[k] ?? k;
+    if (vars) for (const [key, val] of Object.entries(vars)) v = v.replace(`{${key}}`, String(val));
+    return v;
+  };
+
+  return (
+    <I18nContext.Provider value={{ lang, setLang, t, dir: lang === "ar" ? "rtl" : "ltr" }}>
+      {children}
+    </I18nContext.Provider>
+  );
+}
+
+export function useI18n() {
+  const ctx = useContext(I18nContext);
+  if (!ctx) throw new Error("useI18n must be used within I18nProvider");
+  return ctx;
+}
+
+export function LangToggle({ className = "" }: { className?: string }) {
+  const { lang, setLang, t } = useI18n();
+  return (
+    <button
+      onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+      className={`inline-flex items-center gap-1.5 rounded-full border-2 border-navy/20 px-3 py-1.5 text-xs font-bold text-navy hover:border-orange hover:text-orange transition ${className}`}
+      aria-label="Toggle language"
+    >
+      {t("lang.toggle")}
+    </button>
+  );
+}
